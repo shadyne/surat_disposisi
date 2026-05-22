@@ -1,0 +1,27 @@
+# Dependencies
+vendor/
+node_modules/
+
+# CI3 cache & logs
+application/cache/*
+application/logs/*
+!application/cache/.gitkeep
+!application/logs/.gitkeep
+
+# Config sensitif
+application/config/database.php
+
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# PHP
+*.log
+*.tmp
