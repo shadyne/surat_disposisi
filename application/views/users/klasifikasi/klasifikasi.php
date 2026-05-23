@@ -67,7 +67,7 @@
                 <h5 class="modal-title">Import Klasifikasi dari CSV</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <form action="users/klasifikasi_import" method="post" enctype="multipart/form-data">
+            <form action="<?= base_url('users/klasifikasi_import') ?>" method="post" enctype="multipart/form-data">
                 <div class="modal-body">
                     <div class="alert alert-info">
                         Format CSV: kolom 1 = Kode, kolom 2 = Keterangan. Baris pertama diabaikan (header).

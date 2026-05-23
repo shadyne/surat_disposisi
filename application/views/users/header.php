@@ -212,8 +212,12 @@ function aktif_multi($seg, $vals) {
             margin-left: var(--sw);
             min-height: 100vh;
             display: flex; flex-direction: column;
-            position: relative; z-index: 1;
+            position: relative;
         }
+
+        /* keep Bootstrap modal above the backdrop (modal lives inside #main) */
+        .modal { z-index: 1060; }
+        .modal-backdrop { z-index: 1055; }
 
         /* ── Topbar ───────────────────────────── */
         #topbar {
