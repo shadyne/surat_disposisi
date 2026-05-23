@@ -25,13 +25,15 @@ CREATE TABLE `tbl_user` (
   `level` enum('admin','user') NOT NULL DEFAULT 'user',
   `status` enum('aktif','nonaktif') NOT NULL DEFAULT 'aktif',
   `tgl_daftar` varchar(30) DEFAULT NULL,
+  `terakhir_login` varchar(30) DEFAULT NULL,
   PRIMARY KEY (`id_user`),
   UNIQUE KEY `username` (`username`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
+-- Password default: "admin" (md5)
 INSERT INTO `tbl_user` VALUES
-(1, 'admin', '21232f297a57a5a743894a0e4a801fc3', 'Administrator', 'admin@sinopal.id', 'admin', 'aktif', '2026-01-01'),
-(2, 'user', '21232f297a57a5a743894a0e4a801fc3', 'User Sinopal', 'user@sinopal.id', 'user', 'aktif', '2026-01-01');
+(1, 'admin', '21232f297a57a5a743894a0e4a801fc3', 'Administrator', 'admin@sinopal.id', 'admin', 'aktif', '2026-01-01', NULL),
+(2, 'user',  '21232f297a57a5a743894a0e4a801fc3', 'User Sinopal',  'user@sinopal.id',  'user',  'aktif', '2026-01-01', NULL);
 
 -- --------------------------------------------------------
 -- Tabel: tbl_klasifikasi
@@ -77,7 +79,11 @@ CREATE TABLE `tbl_surat_keluar` (
   `tujuan` varchar(200) DEFAULT NULL,
   `perihal` text,
   `lampiran` varchar(20) DEFAULT '-',
+  `tembusan` varchar(200) DEFAULT NULL,
   `jumlah_no_dipakai` int(5) DEFAULT 1,
+  `catatan` text,
+  `tgl_pelaksanaan` date DEFAULT NULL,
+  `unit_pengolah` varchar(200) DEFAULT NULL,
   `jenis_naskah` varchar(100) DEFAULT NULL,
   `id_user` int(10) DEFAULT NULL,
   `created_at` datetime DEFAULT CURRENT_TIMESTAMP,

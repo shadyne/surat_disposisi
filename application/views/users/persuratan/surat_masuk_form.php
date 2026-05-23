@@ -7,7 +7,7 @@
     <div class="col-md-7">
         <div class="card">
             <div class="card-body">
-                <form method="post">
+                <form method="post" action="<?= current_url() ?>">
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Nomor Surat <span class="text-danger">*</span></label>
                         <input type="text" name="no_surat" class="form-control" required
@@ -37,7 +37,7 @@
                             placeholder="Keterangan (opsional)"><?= $edit ? htmlspecialchars($row->keterangan) : '' ?></textarea>
                     </div>
                     <div class="d-flex gap-2">
-                        <button type="submit" name="btnsimpan" class="btn btn-primary">Simpan</button>
+                        <button type="submit" name="btnsimpan" value="1" class="btn btn-primary">Simpan</button>
                         <a href="users/surat_masuk" class="btn btn-light">Batal</a>
                     </div>
                 </form>

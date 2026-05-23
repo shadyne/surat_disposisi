@@ -41,34 +41,44 @@
 </div>
 
 <div class="card">
-    <div class="card-body p-0">
+    <div class="card-body p-4">
         <div class="table-responsive">
             <table class="table table-hover mb-0 dt-table">
                 <thead>
                     <tr>
+                        <th>Nomor</th>
                         <th>Kode Klasifikasi</th>
-                        <th>Kode Pengolah</th>
+                        <th>Kode Pengolah Penandatangan</th>
                         <th>No. Urut</th>
                         <th>Tanggal</th>
                         <th>Tujuan</th>
                         <th>Isi Ringkas / Hal</th>
                         <th>Lam</th>
-                        <th>Jml No.</th>
-                        <th>Jenis Naskah</th>
+                        <th>Tembusan</th>
+                        <th>Jml No. Dipakai</th>
+                        <th>Catatan / Keterangan</th>
+                        <th>Tgl Pelaksanaan</th>
+                        <th>Unit Pengolah / Pembuat</th>
+                        <th>Jenis Naskah Dinas</th>
                         <th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php foreach ($list as $r): ?>
                     <tr>
+                        <td><small><?= htmlspecialchars($r->no_surat) ?></small></td>
                         <td><span class="badge bg-primary"><?= htmlspecialchars($r->kode) ?></span></td>
                         <td><small><?= htmlspecialchars($r->kode_pengolah) ?></small></td>
-                        <td><strong><?= str_pad($r->no_agenda, 3, '0', STR_PAD_LEFT) ?></strong></td>
+                        <td class="text-center"><strong><?= str_pad($r->no_agenda, 3, '0', STR_PAD_LEFT) ?></strong></td>
                         <td><?= $r->tgl_pembuatan ? date('d/m/Y', strtotime($r->tgl_pembuatan)) : '-' ?></td>
-                        <td style="max-width:180px"><?= htmlspecialchars($r->tujuan) ?></td>
-                        <td style="max-width:200px"><?= htmlspecialchars($r->perihal) ?></td>
+                        <td><?= htmlspecialchars($r->tujuan) ?></td>
+                        <td><?= htmlspecialchars($r->perihal) ?></td>
                         <td class="text-center"><?= htmlspecialchars($r->lampiran) ?></td>
+                        <td><?= htmlspecialchars($r->tembusan) ?></td>
                         <td class="text-center"><?= $r->jumlah_no_dipakai ?></td>
+                        <td><?= htmlspecialchars($r->catatan) ?></td>
+                        <td><?= $r->tgl_pelaksanaan ? date('d/m/Y', strtotime($r->tgl_pelaksanaan)) : '-' ?></td>
+                        <td><?= htmlspecialchars($r->unit_pengolah) ?></td>
                         <td><?= htmlspecialchars($r->jenis_naskah) ?></td>
                         <td>
                             <a href="users/surat_keluar_edit/<?= $r->id ?>" class="btn btn-warning btn-sm">

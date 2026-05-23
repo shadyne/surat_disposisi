@@ -7,7 +7,7 @@
     <div class="col-md-5">
         <div class="card">
             <div class="card-body">
-                <form method="post">
+                <form method="post" action="<?= current_url() ?>">
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Kode <span class="text-danger">*</span></label>
                         <input type="text" name="kode" class="form-control text-uppercase" required
@@ -21,7 +21,7 @@
                             value="<?= $edit ? htmlspecialchars($row->keterangan) : '' ?>">
                     </div>
                     <div class="d-flex gap-2">
-                        <button type="submit" name="btnsimpan" class="btn btn-primary">Simpan</button>
+                        <button type="submit" name="btnsimpan" value="1" class="btn btn-primary">Simpan</button>
                         <a href="users/klasifikasi" class="btn btn-light">Batal</a>
                     </div>
                 </form>

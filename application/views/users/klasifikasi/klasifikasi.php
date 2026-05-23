@@ -29,7 +29,7 @@
 </div>
 
 <div class="card">
-    <div class="card-body p-0">
+    <div class="card-body p-4">
         <table class="table table-hover mb-0 dt-table">
             <thead>
                 <tr>

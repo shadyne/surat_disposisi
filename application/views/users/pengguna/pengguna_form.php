@@ -7,7 +7,7 @@
     <div class="col-md-5">
         <div class="card">
             <div class="card-body">
-                <form method="post">
+                <form method="post" action="<?= current_url() ?>">
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Username <span class="text-danger">*</span></label>
                         <input type="text" name="username" class="form-control <?= $edit ? 'bg-light' : '' ?>"
@@ -50,7 +50,7 @@
                     </div>
                     <?php endif; ?>
                     <div class="d-flex gap-2">
-                        <button type="submit" name="btnsimpan" class="btn btn-primary">Simpan</button>
+                        <button type="submit" name="btnsimpan" value="1" class="btn btn-primary">Simpan</button>
                         <a href="users/pengguna" class="btn btn-light">Batal</a>
                     </div>
                 </form>

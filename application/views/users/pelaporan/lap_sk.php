@@ -41,36 +41,48 @@
 </div>
 
 <div class="card">
-    <div class="card-body p-0">
-        <table class="table table-hover mb-0 dt-table">
-            <thead>
-                <tr>
-                    <th>Kode Klasifikasi</th>
-                    <th>Kode Pengolah</th>
-                    <th>No. Urut</th>
-                    <th>Tanggal</th>
-                    <th>Tujuan</th>
-                    <th>Isi Ringkas / Hal</th>
-                    <th>Lam</th>
-                    <th>Jml No.</th>
-                    <th>Jenis Naskah</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($list as $r): ?>
-                <tr>
-                    <td><?= htmlspecialchars($r->kode) ?></td>
-                    <td><?= htmlspecialchars($r->kode_pengolah) ?></td>
-                    <td><?= str_pad($r->no_agenda, 3, '0', STR_PAD_LEFT) ?></td>
-                    <td><?= $r->tgl_pembuatan ? date('d/m/Y', strtotime($r->tgl_pembuatan)) : '-' ?></td>
-                    <td><?= htmlspecialchars($r->tujuan) ?></td>
-                    <td><?= htmlspecialchars($r->perihal) ?></td>
-                    <td><?= htmlspecialchars($r->lampiran) ?></td>
-                    <td><?= $r->jumlah_no_dipakai ?></td>
-                    <td><?= htmlspecialchars($r->jenis_naskah) ?></td>
-                </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
+    <div class="card-body p-4">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 dt-table">
+                <thead>
+                    <tr>
+                        <th>Nomor</th>
+                        <th>Kode Klasifikasi</th>
+                        <th>Kode Pengolah Penandatangan</th>
+                        <th>No. Urut</th>
+                        <th>Tanggal</th>
+                        <th>Tujuan</th>
+                        <th>Isi Ringkas / Hal</th>
+                        <th>Lam</th>
+                        <th>Tembusan</th>
+                        <th>Jml No. Dipakai</th>
+                        <th>Catatan / Keterangan</th>
+                        <th>Tgl Pelaksanaan</th>
+                        <th>Unit Pengolah / Pembuat</th>
+                        <th>Jenis Naskah Dinas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($list as $r): ?>
+                    <tr>
+                        <td><small><?= htmlspecialchars($r->no_surat) ?></small></td>
+                        <td><?= htmlspecialchars($r->kode) ?></td>
+                        <td><?= htmlspecialchars($r->kode_pengolah) ?></td>
+                        <td class="text-center"><?= str_pad($r->no_agenda, 3, '0', STR_PAD_LEFT) ?></td>
+                        <td><?= $r->tgl_pembuatan ? date('d/m/Y', strtotime($r->tgl_pembuatan)) : '-' ?></td>
+                        <td><?= htmlspecialchars($r->tujuan) ?></td>
+                        <td><?= htmlspecialchars($r->perihal) ?></td>
+                        <td class="text-center"><?= htmlspecialchars($r->lampiran) ?></td>
+                        <td><?= htmlspecialchars($r->tembusan) ?></td>
+                        <td class="text-center"><?= $r->jumlah_no_dipakai ?></td>
+                        <td><?= htmlspecialchars($r->catatan) ?></td>
+                        <td><?= $r->tgl_pelaksanaan ? date('d/m/Y', strtotime($r->tgl_pelaksanaan)) : '-' ?></td>
+                        <td><?= htmlspecialchars($r->unit_pengolah) ?></td>
+                        <td><?= htmlspecialchars($r->jenis_naskah) ?></td>
+                    </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>

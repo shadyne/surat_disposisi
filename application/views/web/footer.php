@@ -1,16 +1,3 @@
-<!-- Footer -->
-<div class="footer text-muted text-center">
-	<a href="" class="text-danger"><b>SIS Administrasi</b></a> &copy; 2022
-</div>
-<!-- /footer -->
-</div>
-<!-- /content area -->
-</div>
-<!-- /main content -->
-</div>
-<!-- /page content -->
-</div>
-<!-- /page container -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
-
 </html>

@@ -7,7 +7,7 @@
     <div class="col-md-6">
         <div class="card">
             <div class="card-body">
-                <form method="post">
+                <form method="post" action="<?= current_url() ?>">
                     <div class="mb-3">
                         <label class="form-label fw-semibold">URL Link <span class="text-danger">*</span></label>
                         <input type="url" name="url" class="form-control" required
@@ -20,7 +20,7 @@
                             placeholder="Keterangan link (opsional)"><?= $edit ? htmlspecialchars($row->keterangan) : '' ?></textarea>
                     </div>
                     <div class="d-flex gap-2">
-                        <button type="submit" name="btnsimpan" class="btn btn-primary">Simpan</button>
+                        <button type="submit" name="btnsimpan" value="1" class="btn btn-primary">Simpan</button>
                         <a href="users/link" class="btn btn-light">Batal</a>
                     </div>
                 </form>
