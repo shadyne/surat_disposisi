@@ -67,7 +67,7 @@
                 <h5 class="modal-title">Import Klasifikasi dari CSV</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <form action="<?= base_url('users/klasifikasi_import') ?>" method="post" enctype="multipart/form-data">
+            <form action="<?= site_url('users/klasifikasi_import') ?>" method="post" enctype="multipart/form-data">
                 <div class="modal-body">
                     <div class="alert alert-info">
                         Format CSV: kolom 1 = Kode, kolom 2 = Keterangan. Baris pertama diabaikan (header).
@@ -81,7 +81,7 @@ KH.04.02,Keuangan Administrasi
 PD.00.01,Pendidikan</pre>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" name="btnimport" class="btn btn-primary">Import</button>
+                    <button type="submit" name="btnimport" value="1" class="btn btn-primary">Import</button>
                     <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
                 </div>
             </form>

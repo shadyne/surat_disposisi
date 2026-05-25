@@ -269,31 +269,32 @@ class Users extends CI_Controller
     public function klasifikasi_import()
     {
         if (!$this->is_admin()) redirect('users/klasifikasi');
-        if ($this->input->post('btnimport')) {
-            $file = $_FILES['file_csv'];
-            if ($file['error'] !== 0 || empty($file['tmp_name'])) {
-                $this->flash('err', 'File tidak valid.');
-                redirect('users/klasifikasi');
-            }
-            if (strtolower(pathinfo($file['name'], PATHINFO_EXTENSION)) !== 'csv') {
-                $this->flash('err', 'Hanya file CSV yang didukung.');
-                redirect('users/klasifikasi');
-            }
-            $handle   = fopen($file['tmp_name'], 'r');
-            $baris    = 0;
-            $imported = 0;
-            while (($row = fgetcsv($handle, 1000, ',')) !== false) {
-                if (++$baris === 1 || empty($row[0])) continue;
-                $kode = strtoupper(trim($row[0]));
-                $ket  = isset($row[1]) ? trim($row[1]) : '';
-                if ($this->db->get_where('tbl_klasifikasi', ['kode' => $kode])->num_rows() === 0) {
-                    $this->Mcrud->save_klasifikasi(['kode' => $kode, 'keterangan' => $ket]);
-                    $imported++;
-                }
-            }
-            fclose($handle);
-            $this->flash('ok', $imported . ' data klasifikasi berhasil diimport.');
+        if (!isset($_POST['btnimport'])) redirect('users/klasifikasi');
+
+        if (empty($_FILES['file_csv']) || $_FILES['file_csv']['error'] !== 0 || empty($_FILES['file_csv']['tmp_name'])) {
+            $this->flash('err', 'File tidak valid.');
+            redirect('users/klasifikasi');
         }
+        $file = $_FILES['file_csv'];
+        if (strtolower(pathinfo($file['name'], PATHINFO_EXTENSION)) !== 'csv') {
+            $this->flash('err', 'Hanya file CSV yang didukung.');
+            redirect('users/klasifikasi');
+        }
+        $handle   = fopen($file['tmp_name'], 'r');
+        $baris    = 0;
+        $imported = 0;
+        $skipped  = 0;
+        while (($row = fgetcsv($handle, 1000, ',')) !== false) {
+            if (++$baris === 1 || empty($row[0])) continue;
+            $kode = strtoupper(trim($row[0]));
+            $ket  = isset($row[1]) ? trim($row[1]) : '';
+            if ($this->db->get_where('tbl_klasifikasi', ['kode' => $kode])->num_rows() === 0) {
+                $this->Mcrud->save_klasifikasi(['kode' => $kode, 'keterangan' => $ket]);
+                $imported++;
+            } else { $skipped++; }
+        }
+        fclose($handle);
+        $this->flash('ok', $imported.' data berhasil diimport'.($skipped?" ($skipped dilewati karena kode sudah ada)":'').'.');
         redirect('users/klasifikasi');
     }
 

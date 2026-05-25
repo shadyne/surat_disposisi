@@ -1,0 +1,104 @@
+Kode,Keterangan
+AR,KEARSIPAN
+AR.01,Instrumen Pengelolaan Arsip Dinamis
+AR.01.01,"Tata Naskah Dinas
+"
+AR.01.02,"Pola Klasifikasi Arsip
+"
+AR.01.03,"Jadwal Retensi Arsip
+"
+AR.01.04,"Sistem Klasifikasi dan Keamanan Akses Arsip
+"
+AR.01.05,Pengelolaan Kearsipan Dinamis
+AR.02,Penciptaan Arsip
+AR.02.01,"Pengelolaan Surat Masuk
+"
+AR.02.02,"Pengelolaan Surat Keluar
+
+"
+AR.03,Penggunaan dan Pemeliharaan Arsip
+AR.03.01,"Pengelolaan Arsip Aktif
+
+"
+AR.03.02,"Pengelolaan Arsip Inaktif
+"
+AR.03.03,"Pengelolaan Arsip Vital
+"
+AR.03.04,"Pengelolaan Arsip Terjaga 
+"
+AR.03.05,"Pengelolaan Arsip Audio Visual
+"
+AR.03.06,"Pengelolaan Arsip Elektronik
+
+"
+AR.03.07,"Alih Media Arsip
+"
+AR.03.08,"Layanan Arsip
+"
+AR.03.09,"Pemeliharaan Fisik Arsip
+
+
+"
+AR.04,Penyusutan
+AR.04.01,"Pemindahan Arsip
+"
+AR.04.02,"Pemusnahan Arsip
+
+"
+AR.04.03,"Penyerahan Arsip Statis
+"
+AR.05,Sumber Daya Kearsipan
+AR.05.01,"Pembinaan Organisasi Kearsipan
+"
+AR.05.02,Pembinaan SDM Kearsipan
+AR.05.03,"Penyediaan Prasarana dan Sarana Kearsipan
+
+"
+BJ.01,Pengadaan Barang dan Jasa
+BJ.01.01,"Tender  Seleksi
+
+"
+BJ.01.02,"Tender  Cepat
+
+
+"
+BJ.01.03,"Pengadaan Langsung
+"
+BJ.01.04,"e-Purchasing
+
+
+"
+BJ.02,Layanan Pengadaan Barang dan Jasa
+BJ.02.01,"Layanan Pengadaan Secara Elektronik (LPSE)
+
+"
+BJ.02.02,"Kontrak Kerja Sama Pemerintah dengan Badan Usaha
+"
+BJ.02.03,"Katalog Elektronik Sektoral
+"
+HK,HUKUM
+HK.01,Rancangan Peraturan Perundang-undangan
+HK.01.01,"Rancangan Undang-undang atau  Peraturan  Pemerintah Pengganti Undang-undang
+
+"
+HK.01.02,"Rancangan Peraturan Pemerintah
+
+"
+HK.01.03,"Rancangan Peraturan Presiden
+"
+HK.01.04,"Rancangan Keputusan Presiden
+
+"
+HK.01.05,"Rancangan Instruksi Presiden
+"
+HK.01.06,"Rancangan Peraturan Menteri Kesehatan
+"
+HK.01.07,"Rancangan Keputusan Menteri
+
+"
+HK.01.08,"Rancangan Keputusan Bersama
+"
+HK.02,"Rancangan Instruksi/Surat Edaran
+"
+HK.02.01,"Rancangan Instruksi/Surat Edaran Menteri Kesehatan 
+"
